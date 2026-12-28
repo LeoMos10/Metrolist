@@ -2019,6 +2019,36 @@
     <!-- Translators: Heading for release notes in the update settings. %1$s is the app version. -->
     <string name="updates_release_notes_title">What\u0027s new in Metrolist %1$s</string>
 
+    <!-- Nothing / CMF device diagnostics -->
+    <string name="nothing_device_test">Nothing / CMF device test</string>
+    <string name="nothing_device_test_overview">Connect to paired Nothing or CMF earbuds over Bluetooth RFCOMM and send protocol diagnostics.</string>
+    <string name="nothing_pair_hint">Pair your earbuds in Android Bluetooth settings first, then select them here.</string>
+    <string name="nothing_permission_denied">Bluetooth permission denied</string>
+    <string name="nothing_no_devices">No paired devices available. Check Bluetooth and permissions.</string>
+    <string name="nothing_no_configured_device">No device configured. Pair your earbuds in Android Bluetooth settings, then choose it below.</string>
+    <string name="nothing_choose_device">Choose device</string>
+    <string name="nothing_forget_device">Forget device</string>
+    <string name="nothing_reconnect">Reconnect</string>
+    <string name="nothing_disconnect">Disconnect</string>
+    <string name="nothing_section_device">Configured device</string>
+    <string name="nothing_section_commands">Effective commands</string>
+    <string name="nothing_status_connected">Connected</string>
+    <string name="nothing_status_connecting">Connecting…</string>
+    <string name="nothing_status_disconnected">Disconnected</string>
+    <string name="nothing_test_hint">Commands depend on the device model. TX means sent; RX means a received packet, not proof that a setting was applied. No response may mean the command is unsupported.</string>
+    <string name="nothing_command_battery">Read battery</string>
+    <string name="nothing_command_firmware">Read firmware</string>
+    <string name="nothing_command_serial">Read device identity</string>
+    <string name="nothing_command_anc">Read ANC</string>
+    <string name="nothing_command_anc_off">Set ANC off</string>
+    <string name="nothing_command_anc_on">Set ANC high</string>
+    <string name="nothing_command_transparency">Set transparency</string>
+    <string name="nothing_command_eq">Read EQ</string>
+    <string name="nothing_command_gestures">Read gestures</string>
+    <string name="nothing_command_latency">Read latency mode</string>
+    <string name="nothing_command_latency_on">Enable low latency</string>
+    <string name="nothing_command_latency_off">Disable low latency</string>
+
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <!-- Translators: Heading for device connect in the Device Connect. -->
     <string name="device_connect_title">Device Connect</string>
@@ -4913,6 +4943,8 @@
     <string name="liked_songs_title">Liked songs</string>
     <!-- Translators: Supporting label for liked songs subtitle in the playlist screen. -->
     <string name="liked_songs_subtitle">Your favorite songs</string>
+    <!-- Translators: Action that starts a randomly selected playable song from liked songs. -->
+    <string name="true_random_favorites">True Random: favorite songs</string>
     <!-- Translators: Empty-state message for liked songs empty in the playlist screen. -->
     <string name="liked_songs_empty">No liked songs</string>
     <!-- Translators: Empty-state guidance for liked songs in the playlist screen. -->
