@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.media3.common.Player
+import com.metrolist.android.R
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.deviceconnect.toDeviceConnectRepeatMode
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
@@ -29,6 +30,7 @@ import com.metrolist.shared.model.QueuePlaylist
 import com.metrolist.shared.model.RadioQueueChip
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.isLive
+import com.metrolist.shared.model.isVideoSong
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.playback.CACHED_AUDIO_PROFILE_ID
 import com.metrolist.shared.playback.MusicQueue
@@ -49,10 +51,12 @@ import com.metrolist.shared.playback.isRecommendedQueueSource
 import com.metrolist.shared.playback.queuePlaylist
 import com.metrolist.shared.playback.randomShuffleStartIndex
 import com.metrolist.shared.playback.shouldPlayAfterSongChange
+import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.ResumeOnOpenMode
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.utils.normalizePlaybackTempo
 import com.metrolist.shared.youtube.playback.PlaybackResource
 import kotlinx.coroutines.CancellationException
@@ -1048,6 +1052,33 @@ class PlayerConnection(
                     }
                 }
             }
+    }
+
+    fun playTrueRandomFavorite() {
+        if (deferUntilConnected { playTrueRandomFavorite() }) return
+        if (AndroidListenTogetherManager.isGuestPlaybackLocked) return
+        val songs =
+            SongLikeState.likedSongsFlow.value
+                .asSequence()
+                .filterNot { it.isPodcast || (Settings.shared.hideVideoSongs && it.isVideoSong) }
+                .let { BlockedContent.filterPlayableSongs(it.toList()) }
+        if (songs.isEmpty()) {
+            Toast.makeText(context, context.getString(R.string.liked_songs_empty), Toast.LENGTH_SHORT).show()
+            return
+        }
+        val index = songs.indices.random()
+        if (AndroidDeviceConnect.intercept(
+                DcPlaybackCommand(
+                    DcPlaybackAction.REPLACE_QUEUE,
+                    songs = songs,
+                    index = index,
+                    finite = true,
+                ),
+            )
+        ) {
+            return
+        }
+        playQueue(songs, startIndex = index, queueTitle = context.getString(R.string.liked_songs), finite = true, startVideo = false)
     }
 
     fun shuffleQueue(

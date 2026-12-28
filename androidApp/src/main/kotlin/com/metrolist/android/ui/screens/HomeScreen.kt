@@ -78,6 +78,7 @@ import com.metrolist.shared.generated.resources.recognize_music
 import com.metrolist.shared.generated.resources.refresh
 import com.metrolist.shared.generated.resources.refreshing
 import com.metrolist.shared.generated.resources.shuffle
+import com.metrolist.shared.generated.resources.true_random_favorites
 import com.metrolist.shared.generated.resources.try_again
 import com.metrolist.shared.generated.resources.unpin_from_speed_dial
 import com.metrolist.shared.model.BrowseItem
@@ -448,6 +449,7 @@ fun HomeScreen(
                 bottomInsetState = floatingActionsBottomInset,
                 onRecognizeMusic = onNavigateToRecognition,
                 onShuffle = ::shuffleHomeContent,
+                onTrueRandom = { playerConnection?.playTrueRandomFavorite() },
                 modifier = Modifier.align(Alignment.BottomEnd),
             )
         }
@@ -478,6 +480,7 @@ private fun HomeFloatingActions(
     bottomInsetState: State<Dp>,
     onRecognizeMusic: () -> Unit,
     onShuffle: () -> Unit,
+    onTrueRandom: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     AnimatedVisibility(
@@ -491,6 +494,17 @@ private fun HomeFloatingActions(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            SmallFloatingActionButton(
+                onClick = onTrueRandom,
+                shape = RoundedCornerShape(8.dp),
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            ) {
+                Icon(
+                    imageVector = MetrolistIcons.Outlined.FavoriteBorder,
+                    contentDescription = stringResource(Res.string.true_random_favorites),
+                )
+            }
             SmallFloatingActionButton(
                 onClick = onRecognizeMusic,
                 shape = RoundedCornerShape(8.dp),

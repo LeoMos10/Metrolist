@@ -85,6 +85,7 @@ enum class SettingsPageId {
     DEVICE_CONNECT,
     REMOTE_API,
     LISTEN_TOGETHER,
+    NOTHING_DEVICE_TEST,
     EQUALIZER,
 }
 

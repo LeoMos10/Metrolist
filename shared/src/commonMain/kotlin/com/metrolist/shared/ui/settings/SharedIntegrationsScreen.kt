@@ -116,6 +116,7 @@ data class SharedIntegrationsHost(
     val onShareText: ((String) -> Unit)? = null,
     val onMessage: (String) -> Unit = {},
     val carLightsSettings: List<SettingsGroupRegistration>? = null,
+    val nothingDeviceTestContent: (@Composable () -> Unit)? = null,
 )
 
 data class IntegrationPlaybackState(
@@ -230,6 +231,11 @@ fun SharedIntegrationsScreen(
                 when (page) {
                     SettingsPageId.LISTEN_TOGETHER -> host.onOpenListenTogether?.invoke() ?: run { showListenTogether = true }
                     else -> Unit
+                }
+            },
+            pageContent = { page, _, _ ->
+                if (page == SettingsPageId.NOTHING_DEVICE_TEST) {
+                    host.nothingDeviceTestContent?.invoke()
                 }
             },
             refreshablePages = setOf(SettingsPageId.DISCORD),
@@ -728,6 +734,16 @@ private fun buildIntegrationsRegistry(
                 ),
         )
     }
+    if (host.nothingDeviceTestContent != null) {
+        builder.customPage(
+            SettingsPageId.NOTHING_DEVICE_TEST,
+            stringResource(Res.string.nothing_device_test),
+            stringResource(Res.string.nothing_device_test_overview),
+            MetrolistIcons.Outlined.Devices,
+            SettingsTone.CYAN,
+            searchTerms = listOf(stringResource(Res.string.nothing_pair_hint), "Bluetooth", "Nothing", "CMF"),
+        )
+    }
     host.carLightsSettings?.let { carLightsGroups ->
         builder.page(
             SettingsPageId.CAR_LIGHTS,
@@ -757,6 +773,7 @@ private fun buildIntegrationsRegistry(
             SettingsPageId.DEVICE_CONNECT.takeIf { host.deviceConnect != null },
             SettingsPageId.REMOTE_API.takeIf { remoteApiSupported },
             SettingsPageId.LISTEN_TOGETHER.takeIf { host.listenTogetherManager != null || host.onOpenListenTogether != null },
+            SettingsPageId.NOTHING_DEVICE_TEST.takeIf { host.nothingDeviceTestContent != null },
             SettingsPageId.CAR_LIGHTS.takeIf { host.carLightsSettings != null },
         ).toTypedArray(),
     )
